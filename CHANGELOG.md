@@ -4,6 +4,10 @@
 
 ### Added
 
+- `ratchery doctor` reports sync-conflict copies (`<name> 2`, `<name> 2.<ext>` next to their
+  original, as iCloud Drive creates them) anywhere in the project, including `.git/`, as an
+  error. The global working agreement tells agents that such copies must never exist and that
+  finding one means stopping to report it.
 - Capability Registry v2 resolves every shipped agent and global Skill to versioned
   provenance, Claude/Codex coverage, permission/network ceilings, source resources, and a
   computed SHA-256 digest while preserving the existing activation/install keys.
