@@ -2458,6 +2458,50 @@ def git_provenance(path: Path) -> dict[str, Any]:
     return {"commit": commit, "dirty": dirty}
 
 
+# Sync clients (iCloud Drive, Dropbox, OneDrive, Google Drive) settle a write
+# conflict by keeping both versions and naming one "<name> 2" or
+# "<name> 2.<ext>" next to the original. Inside a project such a copy is never
+# intended: it means a sync raced a checkout or a Git write. Git ignores the
+# ones under .git/, and the original left in place may be the stale version.
+SYNC_CONFLICT_NAME = re.compile(r"^(?P<stem>.+) (?:[2-9]|[1-9][0-9])(?P<ext>\.[^ ]+)?$")
+SYNC_CONFLICT_REPORT_LIMIT = 20
+
+
+def sync_conflict_copies(root: Path) -> list[str]:
+    """Return root-relative POSIX paths that look like sync-conflict copies.
+
+    A name counts only when its original sits in the same directory
+    ("risco 2.pyc" next to "risco.pyc", ".git/index 2" next to ".git/index"),
+    so a deliberate "Chapter 2.md" with no "Chapter.md" is not reported.
+    Symlinked directories are listed but never followed. Read-only.
+    """
+    found: list[str] = []
+    for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
+        names = set(dirnames) | set(filenames)
+        for name in names:
+            match = SYNC_CONFLICT_NAME.match(name)
+            if match and match["stem"] + (match["ext"] or "") in names:
+                found.append((Path(dirpath) / name).relative_to(root).as_posix())
+    return sorted(found)
+
+
+def sync_conflict_issue(root: Path) -> str | None:
+    """Render the doctor error for sync-conflict copies, or None when clean."""
+    copies = sync_conflict_copies(root)
+    if not copies:
+        return None
+    shown = ", ".join(copies[:SYNC_CONFLICT_REPORT_LIMIT])
+    more = len(copies) - SYNC_CONFLICT_REPORT_LIMIT
+    if more > 0:
+        shown += f", and {more} more"
+    return (
+        f"Sync-conflict copies found ({len(copies)}): {shown} -- a file sync "
+        "(iCloud Drive, Dropbox, OneDrive) raced a checkout or a Git write. Compare each "
+        "copy with its original, keep the right content, delete the copy, run `git fsck`, "
+        "and move the project out of the synced folder so it does not recur"
+    )
+
+
 def emit_doctor_result(
     path: Path,
     errors: list[str],
@@ -2507,6 +2551,9 @@ def doctor_project(path: Path, deep: bool = False, json_output: bool = False) ->
             errors.append(f"Missing {rel}")
         elif target.is_symlink():
             errors.append(f"Managed file {rel} must not be a symlink")
+    conflict_issue = sync_conflict_issue(path)
+    if conflict_issue:
+        errors.append(conflict_issue)
     for issue in [
         cli_security_version_issue("claude", "Claude Code", CLAUDE_MIN_SECURITY),
         cli_security_version_issue("codex", "Codex CLI", CODEX_MIN_SECURITY),

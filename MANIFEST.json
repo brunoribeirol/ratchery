@@ -2,7 +2,7 @@
   "name": "ratchery",
   "version": "1.1.0",
   "channel": "stable",
-  "generated_at": "2026-10-07T14:22:33+00:00",
+  "generated_at": "2026-11-30T13:53:22+00:00",
   "upgrade_from": [
     "8.1.0",
     "8.2.0",
@@ -15,8 +15,8 @@
     "qmd_auto_install": false,
     "default_session_end_hook": false
   },
-  "file_count_excluding_manifest": 310,
-  "total_bytes_excluding_manifest": 1571914,
+  "file_count_excluding_manifest": 312,
+  "total_bytes_excluding_manifest": 1581035,
   "files": [
     {
       "path": ".agents/runtime/agent_workspace.py",
@@ -200,8 +200,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "54318e460a8b54961e417293eebb6656daafcbac088df98d580f148761fd7ecc",
-      "size_bytes": 30164
+      "sha256": "d3dff20fe67c3d42cc2effff9e364d081816be4de959b550294f4d3f88dd6ad0",
+      "size_bytes": 30486
     },
     {
       "path": "CLAUDE.md",
@@ -250,13 +250,13 @@
     },
     {
       "path": "assets/global/AGENTS.block.md",
-      "sha256": "32bcada5d04b1c8eb8ac029a1478faade8f417481bc96a447eae523990cec3d8",
-      "size_bytes": 496
+      "sha256": "79def1491354a688f0e0313124f55b10fd0b3259332911e53788de0c4ba0265a",
+      "size_bytes": 682
     },
     {
       "path": "assets/global/CLAUDE.block.md",
-      "sha256": "9fb2679a4f28660e0d07436e592eeaef7b86aa44d3635e05ab0f93c4e436a3be",
-      "size_bytes": 727
+      "sha256": "47178c37ca8985c3aae28ee1dbc26acf4438063a70798e8d82db35ac511113e6",
+      "size_bytes": 1011
     },
     {
       "path": "assets/global/evals/capability-routing.json",
@@ -915,8 +915,8 @@
     },
     {
       "path": "docs/14-TROUBLESHOOTING.md",
-      "sha256": "764127dfbf9d7f6f3388a2ae8adea820332e7970c5e7d12bfc2bb2b70945ae70",
-      "size_bytes": 2436
+      "sha256": "61583dc959e27b2c2b9890016089d780d0ac5fdc95d46a3595c3ee058dd5fa2e",
+      "size_bytes": 2946
     },
     {
       "path": "docs/15-ROLLBACK-UNINSTALL.md",
@@ -1107,6 +1107,11 @@
       "path": "docs/specs/cost-security-measurement.md",
       "sha256": "d286f4584bc28084f76ca8e928a18d08d1ba1755c4cf80370765dfddd2dbd9be",
       "size_bytes": 4720
+    },
+    {
+      "path": "docs/specs/doctor-sync-conflict-copies.md",
+      "sha256": "6b4f3f16a4659c7aee04f5c2907cddf00cf3aba1411b64c83c23dfc16826e2a1",
+      "size_bytes": 2034
     },
     {
       "path": "docs/specs/fix-repo-inconsistencies.md",
@@ -1370,8 +1375,8 @@
     },
     {
       "path": "lib/agent_workspace.py",
-      "sha256": "6922ba00fe21ca5a59efef81c636a8fa5303245e5b0077413c062b2f875f7118",
-      "size_bytes": 259981
+      "sha256": "304f3b23068d2df1c2dfef85b8736011058b9c26627f469fb599510b33756ed6",
+      "size_bytes": 262154
     },
     {
       "path": "lib/capability_system.py",
@@ -1542,6 +1547,11 @@
       "path": "tests/test_setup_command.py",
       "sha256": "7263c0d047d9344abcfcc7f3d8432729b80abbe20ee868cbb1c3940f3b974d39",
       "size_bytes": 13489
+    },
+    {
+      "path": "tests/test_sync_conflict_copies.py",
+      "sha256": "711977a4c108dd9772b1247b7fc879346fb16a3baafd948763e3815d4e25c951",
+      "size_bytes": 3612
     },
     {
       "path": "tests/test_technology_watch.py",

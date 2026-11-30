@@ -25,6 +25,13 @@ After a safe version is installed, run `vault-qmd-status`, then `vault-qmd-setup
 ## Doctor fails
 Fix the reported semantic error. Do not reinstall repeatedly as a substitute for understanding the failure.
 
+## Doctor reports sync-conflict copies
+A path such as `src/risco 2.py` or `.git/index 2` next to its original means a file sync
+(iCloud Drive, Dropbox, OneDrive) raced a checkout or a Git write. These copies must never exist.
+Compare each copy with its original (`cmp`, `diff`), keep the right content, delete the copy, and
+run `git fsck`. They can appear hours after a large checkout. To stop them, move the project out
+of the synced folder (for example `~/Documents` when "Desktop & Documents" sync is on).
+
 ## Memory says no matching Vault project exists
 
 Run `ratchery memory status --path . --json` and compare the reported
